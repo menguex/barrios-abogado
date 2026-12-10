@@ -364,5 +364,5 @@ function showSuccess(form, success) {
   form.hidden = true;
   success.hidden = false;
   success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  lucide.createIcons();
+  if (window.lucide?.createIcons) window.lucide.createIcons();
 }

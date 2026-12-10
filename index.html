@@ -3,1031 +3,330 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Barrios Abogado | Excelencia Legal</title>
-  <meta name="description" content="Felipe Barrios Callejas — Abogado en Ovalle. Universidad del Mar (La Serena), diplomatura U. de Chile en Derecho medioambiental. Civil, herencias, registral y minería. Barrios Abogado.">
+  <title>Felipe Barrios Callejas, abogado en Ovalle | Barrios Abogado</title>
+  <meta name="description" content="Felipe Andrés Barrios Callejas, abogado en Ovalle y el Limarí. Civil, herencias y posesión efectiva, derecho registral, minería, expropiaciones y contratos. Edificio Arenas.">
   <link rel="canonical" href="https://barriosabogado.cl/">
   <meta property="og:url" content="https://barriosabogado.cl/">
-  <meta property="og:title" content="Barrios Abogado | Excelencia Legal">
+  <meta property="og:title" content="Felipe Barrios Callejas, abogado en Ovalle | Barrios Abogado">
+  <meta property="og:description" content="Consulta directa con el abogado en el Edificio Arenas, Ovalle. Civil, herencias, registral, minería, expropiaciones y contratos.">
   <meta property="og:site_name" content="Barrios Abogado">
   <meta property="og:locale" content="es_CL">
+  <meta property="og:image" content="https://barriosabogado.cl/founder.jpg">
+  <meta name="theme-color" content="#07131f">
   <link rel="icon" href="logo-barrios.png" type="image/png">
   <link rel="apple-touch-icon" href="logo-barrios.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=46">
-  <link rel="preload" as="image" href="assets/felipe-barrios-portrait.jpg">
-  <link rel="preload" as="image" href="bg.png">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="insignia.css?v=1">
+  <link rel="stylesheet" href="advisor.css?v=1">
+  <link rel="preload" as="image" href="assets/felipe-hero-640.jpg" imagesrcset="assets/felipe-hero-640.jpg 640w, assets/felipe-hero.jpg 880w" imagesizes="(max-width: 800px) 92vw, 40vw">
 </head>
-<body class="is-loading">
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-bg" aria-hidden="true"></div>
-    <div class="preloader-inner">
-      <div class="brand-logo brand-logo--preloader" aria-label="Barrios Abogado">
-        <div class="brand-logo-emblem brand-logo-emblem--hero" id="preloader-emblem">
-          <svg class="brand-logo-ring" viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="60" cy="60" r="56" pathLength="100"/>
-          </svg>
-          <img src="logo-barrios.png" alt="Barrios Abogado" class="brand-logo-icon" width="104" height="104">
-        </div>
-        <div class="brand-logo-copy brand-logo-copy--center">
-          <span class="brand-logo-name">Barrios</span>
-          <span class="brand-logo-role">Abogado</span>
-        </div>
-      </div>
-      <div class="preloader-bar"><span id="preloader-fill"></span></div>
-      <p class="preloader-tagline">La excelencia legal, redefinida</p>
-    </div>
-  </div>
-
-  <svg width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="cableGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#003366"/>
-        <stop offset="25%" stop-color="#4a9fd4"/>
-        <stop offset="50%" stop-color="#87CEEB"/>
-        <stop offset="75%" stop-color="#ffffff"/>
-        <stop offset="100%" stop-color="#003366"/>
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <div class="announce-bar">
-    <div class="announce-track">
-      <span>Protegemos tu patrimonio</span><span class="sep">◆</span>
-      <span>Asesoría legal estratégica</span><span class="sep">◆</span>
-      <span>Transparencia absoluta</span><span class="sep">◆</span>
-      <span>Civil, registral y minería</span><span class="sep">◆</span>
-      <span>Resultados comprobados</span><span class="sep">◆</span>
-      <span>Protegemos tu patrimonio</span><span class="sep">◆</span>
-      <span>Asesoría legal estratégica</span><span class="sep">◆</span>
-      <span>Transparencia absoluta</span><span class="sep">◆</span>
-      <span>Civil, registral y minería</span><span class="sep">◆</span>
-      <span>Resultados comprobados</span><span class="sep">◆</span>
-    </div>
-  </div>
-
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true">
-    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
-  </div>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header" id="top">
-    <div class="header-inner">
-      <a href="#top" class="brand-logo" aria-label="Barrios Abogado inicio">
-        <div class="brand-logo-emblem brand-logo-emblem--nav">
-          <img src="logo-barrios.png" alt="" class="brand-logo-icon" width="44" height="44">
-        </div>
-        <div class="brand-logo-copy brand-logo-copy--compact">
-          <span class="brand-logo-name">Barrios</span>
-          <span class="brand-logo-role">Abogado</span>
-        </div>
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="Barrios Abogado, inicio">
+        <img src="assets/logo-128.png" alt="" width="44" height="44">
+        <span class="brand-name">Barrios <span>Abogado</span></span>
       </a>
       <nav class="nav-desktop" aria-label="Principal">
-        <a href="#abogado" data-nav>Abogado</a>
-        <a href="#guia" data-nav>Guía</a>
-        <a href="#servicios" data-nav>Servicios</a>
-        <a href="#metodo" data-nav>Método</a>
-        <a href="#resultados" data-nav>Resultados</a>
-        <a href="planes.html" data-nav>Honorarios</a>
-        <a href="#contacto" data-nav>Contacto</a>
-        <a href="reserva.html" data-nav>Reserva</a>
+        <a href="#materias">Materias</a>
+        <a href="#metodo">Cómo trabaja</a>
+        <a href="#abogado">El abogado</a>
+        <a href="planes.html">Honorarios</a>
+        <a href="#contacto">Contacto</a>
       </nav>
-      <a href="reserva.html" class="btn btn-primary btn-sm nav-cta btn-shimmer">
-        <i data-lucide="calendar-check"></i> Reservar consulta
-      </a>
-      <button class="menu-toggle" aria-label="Menú" aria-expanded="false"><i data-lucide="menu"></i></button>
+      <a class="btn btn-primary header-cta" href="reserva.html">Reservar consulta</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-mobile">
+        <span class="sr-only">Menú</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
     </div>
-    <nav class="nav-mobile" hidden>
-      <a href="#abogado">Abogado</a>
-      <a href="#guia">Guía</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#metodo">Método</a>
-      <a href="#resultados">Resultados</a>
+    <nav class="nav-mobile" id="nav-mobile" hidden>
+      <a href="#materias">Materias</a>
+      <a href="#metodo">Cómo trabaja</a>
+      <a href="#abogado">El abogado</a>
       <a href="planes.html">Honorarios</a>
       <a href="#contacto">Contacto</a>
-      <a href="reserva.html" class="btn btn-primary">Reservar consulta</a>
+      <a class="btn btn-primary" href="reserva.html">Reservar consulta</a>
     </nav>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero hero--video" id="inicio">
-      <div class="hero-video-scroll" aria-hidden="true">
-        <video
-          class="hero-video-bg"
-          src="assets/hero/hero-scroll.mp4"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="bg.png"
-        ></video>
-        <div class="hero-video-scrim"></div>
-      </div>
-      <div class="hero-grid container hero-grid--split">
-        <div class="hero-copy reveal hero-copy--scroll">
-          <p class="eyebrow hero-eyebrow"><span class="eyebrow-dot"></span> Barrios Abogado · Chile</p>
-          <div class="hero-pill-row">
-            <span class="pill pill-brand"><i data-lucide="shield-check"></i> Estudio verificado</span>
-            <span class="pill"><i data-lucide="scale"></i> Derecho civil &amp; familia</span>
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Felipe Barrios Callejas <span>Abogado en Ovalle y el Limarí.</span></h1>
+          <p class="deck">Atiende juicios civiles, herencias y posesión efectiva, derecho registral, minería, expropiaciones y contratos. La consulta es con él, en el Edificio Arenas.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary hero-cta" href="reserva.html">Reservar consulta</a>
+            <a class="text-link" href="https://wa.me/56958104264?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20m%C3%A1s%20informaci%C3%B3n">O escríbale por&nbsp;<span class="nowrap">WhatsApp +56 9 5810 4264</span></a>
           </div>
-          <h1>La excelencia legal,<br><span class="accent-text">redefinida.</span></h1>
-          <p class="lead hero-lead">Asesoría estratégica, transparente y orientada a resultados. Una experiencia digital que respeta su tiempo, su patrimonio y su tranquilidad.</p>
-          <div class="hero-rating">
-            <div class="stars hero-stars" aria-label="5 de 5">
-              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-            </div>
-            <span><strong>5.0</strong> · Atención directa · Sin intermediarios</span>
-          </div>
-          <div class="hero-actions hero-actions--split">
-            <a href="reserva.html" class="btn btn-primary btn-lg btn-shimmer hero-cta-primary">
-              <i data-lucide="calendar-check"></i> Reservar consulta guiada
-            </a>
-            <div class="hero-actions-row">
-              <a href="#guia" class="btn btn-ghost btn-lg">
-                <i data-lucide="sparkles"></i> Guía rápida
-              </a>
-              <a href="https://wa.me/56958104264?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20m%C3%A1s%20informaci%C3%B3n" class="btn btn-wa btn-lg">
-                <i data-lucide="message-circle"></i> Consulta directa
-              </a>
-            </div>
-          </div>
+          <p class="hero-where">Manuel Peñafiel #1480, oficina 316 A, 3er piso · Edificio Arenas · Ovalle, Chile</p>
         </div>
-
-        <div class="hero-stage reveal hero-stage--scroll" style="--delay:.14s">
-          <div class="hero-stage-grid" aria-hidden="false">
-            <a href="#abogado" class="hero-counsel-card">
-              <div class="hero-counsel-emblem" aria-hidden="true">
-                <img src="logo-barrios.png" alt="" width="44" height="44">
-              </div>
-              <div class="hero-counsel-copy">
-                <span class="hero-counsel-label" data-counsel="role">CEO · Barrios Abogado</span>
-                <strong data-counsel="fullName">Felipe Barrios Callejas</strong>
-                <span class="hero-counsel-meta">Ovalle · Civil, registral y minería</span>
-              </div>
-              <i data-lucide="arrow-up-right" class="hero-counsel-arrow"></i>
-            </a>
-
-            <div class="hero-metric-board">
-              <div class="hero-metric-card hero-metric-card--a">
-                <i data-lucide="zap"></i>
-                <div>
-                  <strong>48h</strong>
-                  <span>Diagnóstico</span>
-                </div>
-              </div>
-              <div class="hero-metric-card hero-metric-card--b">
-                <i data-lucide="scale"></i>
-                <div>
-                  <strong>Civil</strong>
-                  <span>Herencias</span>
-                </div>
-              </div>
-              <div class="hero-metric-card hero-metric-card--c">
-                <i data-lucide="user-check"></i>
-                <div>
-                  <strong>1:1</strong>
-                  <span>Directo</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="hero-trust-strip">
-              <span><i data-lucide="lock"></i> Confidencial</span>
-              <span><i data-lucide="badge-check"></i> Honorarios claros</span>
-              <span><i data-lucide="map-pin"></i> Edificio Arenas</span>
-            </div>
-          </div>
-          <div class="hero-stage-accent" aria-hidden="true"></div>
-        </div>
-      </div>
-
-      <div class="hero-scroll-cue container" aria-hidden="true">
-        <span>Desplácese</span>
-        <i data-lucide="chevrons-down"></i>
+        <figure class="hero-photo">
+          <img
+            src="assets/felipe-hero.jpg"
+            srcset="assets/felipe-hero-640.jpg 640w, assets/felipe-hero.jpg 880w"
+            sizes="(max-width: 800px) 92vw, 40vw"
+            alt="Felipe Barrios Callejas, abogado en Ovalle"
+            width="880"
+            height="880"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </figure>
       </div>
     </section>
 
-    <!-- TRUST BAR -->
-    <section class="trust-bar section-surface-cream" aria-label="Garantías">
-      <div class="container trust-grid reveal-stagger">
-        <button type="button" class="trust-item" data-popup="confidencialidad">
-          <span class="trust-item-icon" aria-hidden="true"><i data-lucide="shield"></i></span>
-          <span class="trust-item-body">
-            <strong>Confidencialidad</strong>
-            <span class="trust-item-desc">100% privado</span>
-            <em class="trust-more">Saber más <i data-lucide="arrow-up-right"></i></em>
-          </span>
-        </button>
-        <button type="button" class="trust-item" data-popup="honorarios">
-          <span class="trust-item-icon" aria-hidden="true"><i data-lucide="badge-check"></i></span>
-          <span class="trust-item-body">
-            <strong>Honorarios claros</strong>
-            <span class="trust-item-desc">Sin sorpresas</span>
-            <em class="trust-more">Saber más <i data-lucide="arrow-up-right"></i></em>
-          </span>
-        </button>
-        <button type="button" class="trust-item" data-popup="diagnostico">
-          <span class="trust-item-icon" aria-hidden="true"><i data-lucide="zap"></i></span>
-          <span class="trust-item-body">
-            <strong>Diagnóstico 48h</strong>
-            <span class="trust-item-desc">Respuesta ágil</span>
-            <em class="trust-more">Saber más <i data-lucide="arrow-up-right"></i></em>
-          </span>
-        </button>
-        <button type="button" class="trust-item" data-popup="whatsapp">
-          <span class="trust-item-icon" aria-hidden="true"><i data-lucide="smartphone"></i></span>
-          <span class="trust-item-body">
-            <strong>WhatsApp directo</strong>
-            <span class="trust-item-desc">Sin secretaría</span>
-            <em class="trust-more">Saber más <i data-lucide="arrow-up-right"></i></em>
-          </span>
-        </button>
+    <section class="band band-paper" id="problema" aria-labelledby="problema-title">
+      <div class="wrap narrow">
+        <h2 id="problema-title">Un título, una herencia o un predio en el Limarí no se resuelven con un formulario.</h2>
+        <p>Si el Conservador no refleja lo que usted cree tener, si una sucesión quedó sin tramitar, si un contrato se trabó o si una expropiación toca su terreno, el paso siguiente es sentarse con un abogado que conoce los tribunales y el registro de esta zona.</p>
       </div>
     </section>
 
-    <!-- FICHA DEL ABOGADO -->
-    <section id="abogado" class="counsel-profile section counsel-profile--premium">
-      <div class="counsel-profile-ambient" aria-hidden="true"></div>
-      <div class="counsel-profile-gridline" aria-hidden="true"></div>
-      <div class="container">
-        <header class="counsel-profile-head reveal">
-          <p class="eyebrow"><i data-lucide="scale" class="eyebrow-icon"></i> Sobre mí</p>
-          <h2>Conozca a quien lidera su caso</h2>
-          <p class="section-desc">Abogado con base en Ovalle, CEO y socio fundador de Barrios Abogado. Atención personalizada, respuesta ágil y formación en la Universidad del Mar y la Universidad de Chile.</p>
+    <section class="band" id="materias" aria-labelledby="materias-title">
+      <div class="wrap">
+        <header class="section-intro">
+          <h2 id="materias-title">Materias que atiende</h2>
+          <p>Las mismas que publica el estudio. Si su caso es otro, en la consulta se lo dice.</p>
         </header>
-
-        <article class="counsel-strip counsel-strip--premium cable-border reveal" data-cable-draw>
-          <div class="counsel-strip-thumb">
-            <img
-              src="assets/felipe-barrios-portrait.jpg"
-              alt="Felipe Barrios Callejas — CEO Barrios Abogado"
-              width="112"
-              height="140"
-              loading="eager"
-              decoding="async"
-            >
-            <span class="counsel-strip-live">
-              <span class="counsel-status-dot" aria-hidden="true"></span>
-              Ovalle
-            </span>
-          </div>
-
-          <div class="counsel-strip-main">
-            <p class="counsel-role" data-counsel="role">CEO · Barrios Abogado</p>
-            <h3 data-counsel="fullName">Felipe Barrios Callejas</h3>
-            <p class="counsel-strip-bio" data-counsel="stripBio">Abogado con base en Ovalle. Experiencia en juicios civiles, herencias, expropiaciones, contratos, derecho registral y minería. Estrategias para la zona norte con rigor y cercanía humana.</p>
-            <div class="counsel-strip-metrics">
-              <span><i data-lucide="map-pin"></i> <strong>Ovalle</strong></span>
-              <span><i data-lucide="scale"></i> <strong>Civil</strong> y herencias</span>
-              <span><i data-lucide="pickaxe"></i> <strong>Minería</strong> y registral</span>
-            </div>
-          </div>
-
-          <div class="counsel-strip-aside">
-            <div class="counsel-strip-firm">
-              <img src="logo-barrios.png" alt="" width="36" height="36" class="counsel-signature-logo">
-              <div>
-                <span class="counsel-signature-firm">Barrios Abogado</span>
-                <span class="counsel-signature-meta" data-counsel="signatureMeta">Ovalle, Chile · barriosabogado.cl</span>
-              </div>
-            </div>
-            <button type="button" class="btn btn-primary btn-shimmer counsel-strip-cta" data-popup="abogado_ficha">
-              <i data-lucide="user-round-search"></i> Ver ficha completa
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ACCESO RÁPIDO -->
-    <section class="quick-access" aria-label="Áreas legales">
-      <div class="container qa-inner">
-        <div class="qa-head">
-          <span class="qa-head-label"><i data-lucide="compass"></i> Acceso directo</span>
-          <span class="qa-head-line" aria-hidden="true"></span>
+        <div class="matters">
+          <article class="matter">
+            <h3>Civil</h3>
+            <p>Juicios civiles, arriendos, restitución de inmuebles y conflictos de patrimonio.</p>
+          </article>
+          <article class="matter">
+            <h3>Herencias y posesión efectiva</h3>
+            <p>Sucesiones, posesión efectiva y lo que haga falta para que el título quede en regla.</p>
+          </article>
+          <article class="matter">
+            <h3>Derecho registral</h3>
+            <p>Inscripciones, títulos y trámites ante el Conservador de Bienes Raíces.</p>
+          </article>
+          <article class="matter">
+            <h3>Minería</h3>
+            <p>Concesiones, contratos mineros, corretaje, pedimentos y mensuras.</p>
+          </article>
+          <article class="matter">
+            <h3>Expropiaciones</h3>
+            <p>Cuando una expropiación afecta un predio y hay que revisar el título y la vía.</p>
+          </article>
+          <article class="matter">
+            <h3>Contratos</h3>
+            <p>Compraventas, mandatos y revisión de instrumentos antes de firmar.</p>
+          </article>
         </div>
-        <div class="qa-grid reveal-stagger" id="qa-grid">
-          <a href="#servicios/patrimonio" class="qa-item" data-route-filter="patrimonio">
-            <span class="qa-icon-wrap qa-icon-wrap--patrimonio">
-              <span class="qa-icon-ring" aria-hidden="true"></span>
-              <span class="qa-icon"><i data-lucide="landmark"></i></span>
-            </span>
-            <span class="qa-label">Patrimonio</span>
-          </a>
-          <a href="#servicios/familia" class="qa-item" data-route-filter="familia">
-            <span class="qa-icon-wrap qa-icon-wrap--familia">
-              <span class="qa-icon-ring" aria-hidden="true"></span>
-              <span class="qa-icon"><i data-lucide="users"></i></span>
-            </span>
-            <span class="qa-label">Familia</span>
-          </a>
-          <a href="#servicios/urgente" class="qa-item" data-route-filter="urgente">
-            <span class="qa-icon-wrap qa-icon-wrap--urgente">
-              <span class="qa-icon-ring" aria-hidden="true"></span>
-              <span class="qa-icon"><i data-lucide="shield-alert"></i></span>
-            </span>
-            <span class="qa-label">Fraude</span>
-          </a>
-          <a href="#guia" class="qa-item qa-item--featured">
-            <span class="qa-icon-wrap qa-icon-wrap--guia">
-              <span class="qa-icon-ring" aria-hidden="true"></span>
-              <span class="qa-icon"><i data-lucide="sparkles"></i></span>
-            </span>
-            <span class="qa-label">Guía jurídica</span>
-            <span class="qa-chip">Nuevo</span>
-          </a>
-          <a href="#metodo" class="qa-item">
-            <span class="qa-icon-wrap qa-icon-wrap--metodo">
-              <span class="qa-icon-ring" aria-hidden="true"></span>
-              <span class="qa-icon"><i data-lucide="git-branch"></i></span>
-            </span>
-            <span class="qa-label">Método</span>
-          </a>
-          <a href="planes.html" class="qa-item">
-            <span class="qa-icon-wrap qa-icon-wrap--honorarios">
-              <span class="qa-icon-ring" aria-hidden="true"></span>
-              <span class="qa-icon"><i data-lucide="receipt"></i></span>
-            </span>
-            <span class="qa-label">Honorarios</span>
-          </a>
-          <a href="#contacto" class="qa-item">
-            <span class="qa-icon-wrap qa-icon-wrap--contacto">
-              <span class="qa-icon-ring" aria-hidden="true"></span>
-              <span class="qa-icon"><i data-lucide="send"></i></span>
-            </span>
-            <span class="qa-label">Contacto</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- GUÍA -->
-    <section id="guia" class="guide section guide-spotlight">
-      <div class="guide-ambient" aria-hidden="true">
-        <div class="guide-glow guide-glow--a" data-parallax="0.06"></div>
-        <div class="guide-glow guide-glow--b" data-parallax="0.04"></div>
-      </div>
-      <div class="container">
-        <header class="guide-head reveal">
-          <div class="guide-head-meta">
-            <span class="guide-live-badge"><span class="pulse"></span> Asesor jurídico en línea</span>
-            <span class="guide-head-pill"><i data-lucide="zap"></i> 3 pasos · dictamen orientativo</span>
-          </div>
-          <p class="eyebrow"><i data-lucide="sparkles" class="eyebrow-icon"></i> Diagnóstico guiado</p>
-          <h2>Primera orientación con lenguaje de abogado</h2>
-          <p class="guide-head-lead">Un asesor digital que ubica su conflicto en el ordenamiento chileno, explica los términos procesales en simple y prepara su consulta con el abogado titular — sin formularios eternos.</p>
-          <ul class="guide-head-features">
-            <li><i data-lucide="brain"></i> Materia y pretensión procesal</li>
-            <li><i data-lucide="message-circle"></i> WhatsApp con hechos ordenados</li>
-            <li><i data-lucide="shield-check"></i> Secreto profesional</li>
+        <div class="also">
+          <h3>También atiende</h3>
+          <ul>
+            <li><strong>Familia.</strong> Divorcio, alimentos, visitas y mediación en la Oficina Judicial Virtual.</li>
+            <li><strong>Fraude bancario.</strong> Ley 20.009: operaciones no reconocidas, con bloqueo, denuncia y reclamo escrito.</li>
+            <li><strong>Consumidor.</strong> Abusos de empresas y defensa ante el Juzgado de Policía Local.</li>
+            <li><strong>Notarial.</strong> Testamentos, poderes y protocolización.</li>
+            <li><strong>Empresas y comunidades.</strong> Pymes, contratos y copropiedad bajo la Ley 21.442.</li>
           </ul>
-        </header>
-        <div class="guide-shell cable-border reveal" id="guide-app" data-cable-draw>
-            <aside class="guide-sidebar">
-              <div class="guide-assistant">
-                <div class="assistant-avatar brand-logo-emblem brand-logo-emblem--xs"><img src="logo-barrios.png" alt="" class="brand-logo-icon" width="36" height="36"></div>
-                <div><strong>Asesor jurídico Barrios</strong><span class="assistant-status"><span class="pulse"></span> En línea</span></div>
-              </div>
-              <div class="guide-progress-wrap">
-                <div class="guide-progress-label"><span id="guide-step-label">Paso 1 de 3</span><span id="guide-progress-pct">0%</span></div>
-                <div class="guide-progress-bar" role="progressbar"><div class="guide-progress-fill" id="guide-progress-fill"></div></div>
-              </div>
-              <ol class="guide-trail" id="guide-trail"></ol>
-            </aside>
-            <div class="guide-main">
-              <div class="guide-chat" id="guide-chat" aria-live="polite">
-                <div class="guide-bubble guide-bubble-ai" id="guide-typing"><div class="typing-dots"><span></span><span></span><span></span></div></div>
-              </div>
-              <div class="guide-stage" id="guide-stage" hidden>
-                <p class="guide-question" id="guide-question"></p>
-                <div class="guide-options" id="guide-options"></div>
-              </div>
-              <div class="guide-result" id="guide-result" hidden>
-                <div class="result-badge" id="result-urgency"></div>
-                <div class="result-icon-wrap" id="result-icon"></div>
-                <h3 id="result-title"></h3>
-                <p class="result-empathy" id="result-empathy"></p>
-                <p class="result-summary" id="result-summary"></p>
-                <ul class="result-steps" id="result-steps"></ul>
-                <div class="result-actions">
-                  <a href="reserva.html" class="btn btn-primary btn-shimmer"><i data-lucide="calendar-check"></i> Reservar consulta completa</a>
-                  <a href="#" class="btn btn-wa" id="result-wa" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> WhatsApp directo</a>
-                  <button type="button" class="btn btn-ghost" id="guide-restart"><i data-lucide="rotate-ccw"></i> Reiniciar</button>
-                </div>
-              </div>
-            </div>
         </div>
       </div>
     </section>
 
-    <!-- FILOSOFÍA -->
-    <section id="filosofia" class="philosophy section philosophy-feature section-surface-cream">
-      <div class="philosophy-feature-glow" aria-hidden="true"></div>
-      <div class="container">
-        <header class="philosophy-feature-head reveal">
-          <p class="eyebrow eyebrow-dark"><i data-lucide="book-open" class="eyebrow-icon"></i> Filosofía Barrios</p>
-          <h2>El orden precede a la libertad</h2>
-          <p class="philosophy-feature-lead">Tres principios que guían cada caso: prevenir antes de litigar, dar tranquilidad con estrategia clara y hablar sin rodeos.</p>
+    <section class="band band-paper" id="metodo" aria-labelledby="metodo-title">
+      <div class="wrap">
+        <header class="section-intro">
+          <h2 id="metodo-title">Cómo trabaja un caso</h2>
+          <p>Cuatro pasos. Usted decide en cada uno si sigue.</p>
         </header>
-        <div class="philosophy-pillars philosophy-pillars--home reveal-stagger">
-          <article class="philosophy-pillar">
-            <span class="philosophy-pillar-icon"><i data-lucide="shield"></i></span>
-            <h3>Prevención</h3>
-            <p>Anticiparse no es un gasto: es la inversión más inteligente que puede hacer.</p>
-          </article>
-          <article class="philosophy-pillar">
-            <span class="philosophy-pillar-icon"><i data-lucide="brain"></i></span>
-            <h3>Paz mental</h3>
-            <p>Un entorno jurídicamente blindado es el mayor lujo moderno: claridad y control.</p>
-          </article>
-          <article class="philosophy-pillar">
-            <span class="philosophy-pillar-icon"><i data-lucide="eye"></i></span>
-            <h3>Transparencia</h3>
-            <p>Sin letra chica, sin sorpresas. Usted habla directo con su abogado.</p>
-          </article>
+        <ol class="steps">
+          <li>
+            <h3>Escucha</h3>
+            <p>La primera conversación es por la reserva o por WhatsApp. Revisa lo que usted trae. Si no hay caso viable, se lo dice antes de que invierta. La primera lectura de documentos queda comprometida en 48 horas hábiles.</p>
+          </li>
+          <li>
+            <h3>Estrategia</h3>
+            <p>Hoja de ruta y honorarios de cada etapa, por escrito, antes de avanzar. Mediación, negociación o tribunal, con lo que implica cada camino.</p>
+          </li>
+          <li>
+            <h3>Ejecución</h3>
+            <p>Representación en tribunales civiles, de familia y en el Juzgado de Policía Local, con seguimiento en la Oficina Judicial Virtual.</p>
+          </li>
+          <li>
+            <h3>Cierre</h3>
+            <p>Al terminar le indica qué quedó hecho y qué conviene dejar ordenado. No se promete un resultado: depende del expediente, de la prueba y del tribunal.</p>
+          </li>
+        </ol>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="reserva.html">Reservar consulta</a>
+          <a class="text-link text-link-ink" href="planes.html">Ver cómo se pactan los honorarios</a>
         </div>
-        <div class="philosophy-feature-footer reveal">
-          <blockquote class="philosophy-inline-quote">
-            <p>«La excelencia legal no es ruido en tribunales: es orden en su vida.»</p>
+      </div>
+    </section>
+
+    <section class="band" id="abogado" aria-labelledby="abogado-title">
+      <div class="wrap who-grid">
+        <figure class="who-photo">
+          <img
+            src="assets/felipe-hero-640.jpg"
+            alt="Felipe Andrés Barrios Callejas"
+            width="640"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+        <div>
+          <h2 id="abogado-title">Felipe Andrés Barrios Callejas</h2>
+          <p class="who-role">Socio fundador de Barrios Abogado, con base en Ovalle.</p>
+          <ul class="creds">
+            <li>Titulado en la Universidad del Mar, sede La Serena.</li>
+            <li>Diplomatura en Derecho medioambiental, Universidad de Chile.</li>
+          </ul>
+          <p>Abogado con base en Ovalle. Experiencia en juicios civiles, herencias, expropiaciones, contratos, derecho registral y minería. Estrategias para la zona norte con rigor y cercanía humana.</p>
+          <blockquote>
+            <p>Rigor profesional, decisiones informadas y un acompañamiento humano cuando la situación es exigente.</p>
           </blockquote>
-          <div class="philosophy-feature-actions">
-            <a href="filosofia.html" class="btn btn-primary btn-shimmer"><i data-lucide="book-open"></i> Leer filosofía completa</a>
-            <button type="button" class="btn btn-ghost btn-info" data-popup="filosofia"><i data-lucide="info"></i> Resumen rápido</button>
-          </div>
+          <p class="who-meta">
+            <a href="https://cl.linkedin.com/in/felipe-andr%C3%A9s-barrios-callejas-4b3897a8">LinkedIn</a>
+            <a href="mailto:contacto@barriosabogado.cl">contacto@barriosabogado.cl</a>
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" class="catalog section section-alt" data-parallax-section>
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><i data-lucide="briefcase" class="eyebrow-icon"></i> Áreas de práctica</p>
-          <h2>Protección legal a su medida</h2>
-          <p>Seis especialidades con abogado directo, diagnóstico en 48 horas y honorarios transparentes.</p>
-        </header>
-        <div class="catalog-filters reveal" role="tablist">
-          <button class="filter-btn is-active" data-filter="all">Todos</button>
-          <button class="filter-btn" data-filter="patrimonio">Patrimonio</button>
-          <button class="filter-btn" data-filter="familia">Familia</button>
-          <button class="filter-btn" data-filter="urgente">Urgente</button>
-          <button class="filter-btn" data-filter="empresa">Empresa</button>
-        </div>
-        <div class="catalog-grid reveal" id="catalog-grid">
-          <article class="service-card" data-cat="patrimonio">
-            <div class="service-card-media"><div class="img-wrap"><span class="img-skeleton" aria-hidden="true"></span><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;q=85&amp;w=900&amp;h=560" alt="Protección patrimonial y arriendos" class="img-ambiance" width="900" height="560" loading="lazy" decoding="async"></div><span class="service-chip"><i data-lucide="home"></i> Civil</span></div>
-            <div class="service-card-body">
-              <h3><i data-lucide="home" class="h3-icon"></i> Protección patrimonial</h3>
-              <p>Arriendos, usurpaciones, CBRS y restitución express.</p>
-              <div class="service-meta"><span><i data-lucide="clock"></i> 48h</span><span><i data-lucide="shield"></i> Tribunales</span></div>
-              <div class="service-actions">
-                <button type="button" class="btn btn-info btn-sm" data-popup="patrimonio"><i data-lucide="info"></i> Saber más</button>
-                <a href="reserva.html" class="btn btn-card">Reservar <i data-lucide="arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" data-cat="familia">
-            <div class="service-card-media"><div class="img-wrap"><span class="img-skeleton" aria-hidden="true"></span><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&amp;fit=crop&amp;q=85&amp;w=900&amp;h=560" alt="Blindaje y mediación familiar" class="img-portrait" width="900" height="560" loading="lazy" decoding="async"></div><span class="service-chip"><i data-lucide="heart-handshake"></i> Familia</span></div>
-            <div class="service-card-body">
-              <h3><i data-lucide="heart-handshake" class="h3-icon"></i> Blindaje familiar</h3>
-              <p>Divorcio, mediación, pensión y visitas vía OJV.</p>
-              <div class="service-meta"><span><i data-lucide="heart"></i> Empático</span><span><i data-lucide="scale"></i> Firme</span></div>
-              <div class="service-actions">
-                <button type="button" class="btn btn-info btn-sm" data-popup="familia"><i data-lucide="info"></i> Saber más</button>
-                <a href="reserva.html" class="btn btn-card">Reservar <i data-lucide="arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-          <article class="service-card service-featured" data-cat="urgente">
-            <div class="service-card-media"><div class="img-wrap"><span class="img-skeleton" aria-hidden="true"></span><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;q=85&amp;w=900&amp;h=560" alt="Rescate financiero Ley 20.009" class="img-ambiance img-ambiance-low" width="900" height="560" loading="lazy" decoding="async"></div><span class="service-chip service-chip-hot"><i data-lucide="zap"></i> Más solicitado</span></div>
-            <div class="service-card-body">
-              <h3><i data-lucide="shield-alert" class="h3-icon"></i> Rescate financiero</h3>
-              <p>Ley 20.009: fraude, phishing y clonación bancaria.</p>
-              <div class="service-meta"><span><i data-lucide="zap"></i> Urgente</span><span><i data-lucide="banknote"></i> Restitución</span></div>
-              <div class="service-actions">
-                <button type="button" class="btn btn-info btn-sm" data-popup="fraude"><i data-lucide="info"></i> Saber más</button>
-                <a href="reserva.html" class="btn btn-primary btn-card">Activar rescate <i data-lucide="arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" data-cat="patrimonio">
-            <div class="service-card-media"><div class="img-wrap"><span class="img-skeleton" aria-hidden="true"></span><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;q=85&amp;w=900&amp;h=560" alt="Defensa ciudadana ante empresas" class="img-portrait img-portrait-alt" width="900" height="560" loading="lazy" decoding="async"></div><span class="service-chip"><i data-lucide="scale"></i> Consumidor</span></div>
-            <div class="service-card-body">
-              <h3><i data-lucide="scale" class="h3-icon"></i> Defensa ciudadana</h3>
-              <p>Abusos empresariales y Juzgado de Policía Local.</p>
-              <div class="service-meta"><span><i data-lucide="users"></i> Ciudadano</span></div>
-              <div class="service-actions">
-                <button type="button" class="btn btn-info btn-sm" data-popup="consumidor"><i data-lucide="info"></i> Saber más</button>
-                <a href="reserva.html" class="btn btn-card">Reservar <i data-lucide="arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" data-cat="patrimonio">
-            <div class="service-card-media"><div class="img-wrap"><span class="img-skeleton" aria-hidden="true"></span><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;q=85&amp;w=900&amp;h=560" alt="Certeza jurídica notarial — documentos y firma" class="img-ambiance" width="900" height="560" loading="lazy" decoding="async"></div><span class="service-chip"><i data-lucide="file-signature"></i> Notarial</span></div>
-            <div class="service-card-body">
-              <h3><i data-lucide="file-signature" class="h3-icon"></i> Certeza jurídica</h3>
-              <p>Compraventas, testamentos y mandatos sin error.</p>
-              <div class="service-meta"><span><i data-lucide="file-check"></i> Notaría</span></div>
-              <div class="service-actions">
-                <button type="button" class="btn btn-info btn-sm" data-popup="notarial"><i data-lucide="info"></i> Saber más</button>
-                <a href="reserva.html" class="btn btn-card">Reservar <i data-lucide="arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" data-cat="empresa">
-            <div class="service-card-media"><div class="img-wrap"><span class="img-skeleton" aria-hidden="true"></span><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;q=85&amp;w=900&amp;h=560" alt="Alianza corporativa y pymes" class="img-portrait" width="900" height="560" loading="lazy" decoding="async"></div><span class="service-chip"><i data-lucide="building-2"></i> Corporativo</span></div>
-            <div class="service-card-body">
-              <h3><i data-lucide="building-2" class="h3-icon"></i> Alianza corporativa</h3>
-              <p>Pymes, comunidades y Ley Copropiedad 21.442.</p>
-              <div class="service-meta"><span><i data-lucide="briefcase"></i> Pyme</span></div>
-              <div class="service-actions">
-                <button type="button" class="btn btn-info btn-sm" data-popup="empresa"><i data-lucide="info"></i> Saber más</button>
-                <a href="reserva.html" class="btn btn-card">Reservar <i data-lucide="arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-        </div>
+    <section class="band band-paper" id="preguntas" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <h2 id="faq-title">Antes de escribir</h2>
+        <details>
+          <summary>Cuánto cuesta</summary>
+          <p>Los honorarios se pactan por escrito antes de cada etapa. Hay tres modalidades ya publicadas: consulta inicial, consultoría del caso y retainer para empresas y comunidades. La consulta inicial no obliga a continuar. No hay un arancel publicado en este sitio: el monto se fija en la reunión, según la materia. <a href="planes.html">Ver las modalidades</a>.</p>
+        </details>
+        <details>
+          <summary>Cuánto demora</summary>
+          <p>La primera lectura de documentos se compromete en 48 horas hábiles. La duración de un juicio, de una posesión efectiva o de un trámite en el Conservador la fijan el tribunal, el registro y la materia. En la primera reunión se explica la vía. No se promete una fecha de término.</p>
+        </details>
+        <details>
+          <summary>Cómo es la primera reunión</summary>
+          <p>Presencial en el Edificio Arenas, Manuel Peñafiel #1480, oficina 316 A, 3er piso, Ovalle, o por WhatsApp al +56 9 5810 4264. Usted cuenta los hechos y lleva los documentos que tenga. El horario del estudio es de lunes a viernes, de 09:00 a 19:00. La reserva ordena materia y hechos antes de esa conversación.</p>
+        </details>
+        <details>
+          <summary>Es confidencial</summary>
+          <p>Sí. Lo que converse queda bajo secreto profesional. No se publican casos ni se usan como publicidad. Los datos del formulario se usan solo para responderle. El detalle está en el <a href="privacidad.html">aviso de privacidad</a>.</p>
+        </details>
       </div>
     </section>
 
-    <!-- MÉTODO -->
-    <section id="metodo" class="method section section-alt">
-      <div class="container">
-        <header class="method-head reveal">
-          <div class="method-head-copy">
-            <p class="eyebrow"><i data-lucide="route" class="eyebrow-icon"></i> Método Barrios</p>
-            <h2>De la consulta al resultado</h2>
-            <p>Un recorrido claro en cuatro fases. Seleccione cada etapa para ver qué ocurre — sin sorpresas ni tecnicismos.</p>
+    <section class="band band-final" id="contacto" aria-labelledby="cierre-title">
+      <div class="wrap final-grid">
+        <div class="final-copy">
+          <h2 id="cierre-title">Reserve la consulta</h2>
+          <p>Felipe Barrios Callejas le responde. Si prefiere no usar el formulario, escríbale directo.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="reserva.html">Reservar consulta</a>
+            <a class="text-link" href="https://wa.me/56958104264?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20m%C3%A1s%20informaci%C3%B3n"><span class="nowrap">WhatsApp +56 9 5810 4264</span></a>
           </div>
-        </header>
+          <ul class="contact-list">
+            <li><a href="mailto:contacto@barriosabogado.cl">contacto@barriosabogado.cl</a></li>
+            <li><a href="tel:+56958104264">+56 9 5810 4264</a></li>
+            <li>Lunes a viernes, 09:00 a 19:00</li>
+            <li>Manuel Peñafiel #1480, oficina 316 A, 3er piso · Edificio Arenas · Ovalle, Chile</li>
+          </ul>
+          <p class="map-link"><a href="https://www.google.com/maps/search/?api=1&amp;query=Manuel%20Pe%C3%B1afiel%201480%2C%20Of.%20316%20A%2C%203er%20piso%2C%20Ovalle%2C%20Chile">Cómo llegar</a></p>
+        </div>
 
-        <div class="method-journey reveal" id="method-journey">
-          <div class="method-rail" aria-hidden="true">
-            <div class="method-rail-line"></div>
-            <div class="method-rail-fill" id="method-rail-fill"></div>
-            <div class="method-rail-nodes">
-              <span class="method-rail-dot is-active"></span>
-              <span class="method-rail-dot"></span>
-              <span class="method-rail-dot"></span>
-              <span class="method-rail-dot"></span>
+        <div class="final-form">
+          <form class="contact-dynamic-form" id="contact-form" novalidate>
+            <p class="form-note">Al enviar se abre su correo, dirigido a contacto@barriosabogado.cl.</p>
+            <div class="contact-form-progress" aria-hidden="true">
+              <div class="contact-form-progress-meta">
+                <span id="contact-progress-label">Comience su consulta</span>
+                <span id="contact-progress-pct">0%</span>
+              </div>
+              <div class="contact-form-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="contact-progress-bar">
+                <div class="contact-form-progress-fill" id="contact-progress-fill"></div>
+              </div>
             </div>
-          </div>
-
-          <ol class="method-steps" role="tablist" aria-label="Fases del método">
-            <li class="method-step is-active" role="presentation">
-              <button type="button" class="method-step-btn" role="tab" aria-selected="true" aria-controls="method-panel" id="method-tab-0" data-method="0">
-                <span class="method-node"><span class="method-node-num">01</span><span class="method-node-icon"><i data-lucide="ear"></i></span></span>
-                <span class="method-step-text"><strong>Escucha</strong><span>Diagnóstico honesto</span></span>
-              </button>
-            </li>
-            <li class="method-step" role="presentation">
-              <button type="button" class="method-step-btn" role="tab" aria-selected="false" aria-controls="method-panel" id="method-tab-1" data-method="1">
-                <span class="method-node"><span class="method-node-num">02</span><span class="method-node-icon"><i data-lucide="compass"></i></span></span>
-                <span class="method-step-text"><strong>Estrategia</strong><span>Plan con hitos</span></span>
-              </button>
-            </li>
-            <li class="method-step" role="presentation">
-              <button type="button" class="method-step-btn" role="tab" aria-selected="false" aria-controls="method-panel" id="method-tab-2" data-method="2">
-                <span class="method-node"><span class="method-node-num">03</span><span class="method-node-icon"><i data-lucide="gavel"></i></span></span>
-                <span class="method-step-text"><strong>Ejecución</strong><span>Acción legal</span></span>
-              </button>
-            </li>
-            <li class="method-step" role="presentation">
-              <button type="button" class="method-step-btn" role="tab" aria-selected="false" aria-controls="method-panel" id="method-tab-3" data-method="3">
-                <span class="method-node"><span class="method-node-num">04</span><span class="method-node-icon"><i data-lucide="trophy"></i></span></span>
-                <span class="method-step-text"><strong>Resultado</strong><span>Cierre y prevención</span></span>
-              </button>
-            </li>
-          </ol>
-
-          <article class="method-panel" id="method-panel" role="tabpanel" aria-labelledby="method-tab-0">
-            <div class="method-panel-grid">
-              <header class="method-panel-intro">
-                <span class="method-panel-phase" id="method-phase">Fase 1 de 4</span>
-                <div class="method-panel-head">
-                  <div class="method-panel-icon" id="method-panel-icon"><i data-lucide="ear"></i></div>
-                  <div>
-                    <h3 id="method-panel-title">Escucha</h3>
-                    <p class="method-panel-tagline" id="method-panel-tagline">Diagnóstico honesto en 48 horas</p>
-                  </div>
+            <div class="form-grid">
+              <label class="form-field form-field--float">
+                <span class="form-field-label">Nombre completo</span>
+                <input type="text" name="name" id="contact-name" required autocomplete="name" placeholder=" ">
+              </label>
+              <label class="form-field form-field--float">
+                <span class="form-field-label">Correo electrónico</span>
+                <input type="email" name="email" id="contact-email" required autocomplete="email" placeholder=" ">
+              </label>
+              <label class="form-field form-field--float form-field--full">
+                <span class="form-field-label">Teléfono o WhatsApp</span>
+                <input type="tel" name="phone" id="contact-phone" autocomplete="tel" placeholder=" ">
+              </label>
+              <div class="form-field form-field--full">
+                <span class="form-field-label" id="area-label">Materia</span>
+                <div class="contact-area-chips" role="group" aria-labelledby="area-label">
+                  <button type="button" class="contact-area-chip is-active" data-area="Civil">Civil</button>
+                  <button type="button" class="contact-area-chip" data-area="Herencias">Herencias</button>
+                  <button type="button" class="contact-area-chip" data-area="Derecho registral">Registral</button>
+                  <button type="button" class="contact-area-chip" data-area="Minería">Minería</button>
+                  <button type="button" class="contact-area-chip" data-area="Expropiaciones">Expropiaciones</button>
+                  <button type="button" class="contact-area-chip" data-area="Contratos">Contratos</button>
+                  <button type="button" class="contact-area-chip" data-area="Familia">Familia</button>
+                  <button type="button" class="contact-area-chip" data-area="Fraude Ley 20.009">Fraude</button>
+                  <button type="button" class="contact-area-chip" data-area="Otra">Otra</button>
                 </div>
-                <p class="method-panel-lead" id="method-panel-lead">Entendemos su situación sin juzgar. Si no hay caso viable, se lo decimos antes de que invierta tiempo o dinero.</p>
-                <div class="method-panel-tags" id="method-panel-tags"></div>
-              </header>
-              <div class="method-panel-body">
-                <ul class="method-panel-cards" id="method-panel-cards"></ul>
-                <div class="method-panel-nav">
-                  <button type="button" class="btn btn-ghost btn-sm" id="method-prev" disabled><i data-lucide="arrow-left"></i> Anterior</button>
-                  <div class="method-panel-dots" id="method-panel-dots" aria-hidden="true"></div>
-                  <button type="button" class="btn btn-ghost btn-sm" id="method-next">Siguiente <i data-lucide="arrow-right"></i></button>
-                </div>
+                <input type="hidden" name="area" id="contact-area" value="Civil">
               </div>
+              <label class="form-field form-field--float form-field--full">
+                <span class="form-field-label">Qué necesita resolver</span>
+                <textarea name="message" id="contact-message" rows="5" required maxlength="500" placeholder=" "></textarea>
+                <span class="form-field-counter" id="contact-char-count">0 / 500</span>
+              </label>
             </div>
-            <footer class="method-panel-footer">
-              <button type="button" class="btn btn-info" id="method-popup-btn" data-popup="metodo_escucha"><i data-lucide="info"></i> Detalle completo</button>
-              <a href="reserva.html" class="btn btn-primary btn-shimmer" id="method-cta"><i data-lucide="calendar-check"></i> Empezar en esta fase</a>
-            </footer>
-          </article>
+            <label class="contact-pro-consent">
+              <input type="checkbox" name="consent" id="contact-consent" required>
+              <span>Acepto que mis datos se usen solo para responder esta consulta, conforme al secreto profesional.</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block" id="contact-submit" disabled>
+              <span class="contact-submit-text">Complete los campos obligatorios</span>
+            </button>
+          </form>
+          <div class="contact-pro-success" id="contact-success" hidden>
+            <h3>Consulta lista para enviar</h3>
+            <p>Si su correo no se abrió, escriba a contacto@barriosabogado.cl o por WhatsApp al +56 9 5810 4264.</p>
+            <a class="btn btn-primary" href="reserva.html">Reservar consulta</a>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- HONORARIOS -->
-    <section id="honorarios" class="pricing section">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><i data-lucide="badge-check" class="eyebrow-icon"></i> Transparencia total</p>
-          <h2>Honorarios sin letra chica</h2>
-          <p class="section-head-note"><a href="planes.html" class="text-link">Ver todos los planes y marco legal →</a></p>
-        </header>
-        <div class="pricing-grid reveal">
-          <article class="price-card" id="plan-inicial">
-            <span class="price-icon"><i data-lucide="search"></i></span>
-            <span class="price-label">Diagnóstico</span>
-            <h3>Consulta inicial</h3>
-            <p class="price-desc">Evaluación de viabilidad en 48 horas. Si no hay caso, se lo decimos.</p>
-            <ul class="price-features">
-              <li><i data-lucide="check"></i> Análisis de documentos</li>
-              <li><i data-lucide="check"></i> Ruta legal recomendada</li>
-              <li><i data-lucide="check"></i> Honorarios de etapas definidos</li>
-            </ul>
-            <button type="button" class="btn btn-info btn-block" data-popup="plan_inicial"><i data-lucide="info"></i> Ver detalles</button>
-            <a href="reserva.html" class="btn btn-ghost btn-block">Agendar</a>
-          </article>
-          <article class="price-card price-card-featured" id="plan-completo">
-            <span class="price-icon"><i data-lucide="sparkles"></i></span>
-            <span class="price-badge">Recomendado</span>
-            <span class="price-label">Estrategia</span>
-            <h3>Consultoría completa</h3>
-            <p class="price-desc">Plan de blindaje, ejecución y seguimiento con contacto directo.</p>
-            <ul class="price-features">
-              <li><i data-lucide="check"></i> WhatsApp directo con abogado</li>
-              <li><i data-lucide="check"></i> Reportes por hitos</li>
-              <li><i data-lucide="check"></i> Representación tribunales</li>
-              <li><i data-lucide="check"></i> Seguimiento OJV digital</li>
-            </ul>
-            <button type="button" class="btn btn-info btn-block" data-popup="plan_completo"><i data-lucide="info"></i> Ver detalles</button>
-            <a href="reserva.html" class="btn btn-primary btn-block">Reservar ahora</a>
-          </article>
-          <article class="price-card" id="plan-corporativo">
-            <span class="price-icon"><i data-lucide="building-2"></i></span>
-            <span class="price-label">Empresas</span>
-            <h3>Retainer corporativo</h3>
-            <p class="price-desc">Aliado legal continuo para pymes y comunidades.</p>
-            <ul class="price-features">
-              <li><i data-lucide="check"></i> Contratos y compliance</li>
-              <li><i data-lucide="check"></i> Defensa laboral y JPL</li>
-              <li><i data-lucide="check"></i> Ley 21.442 copropiedad</li>
-            </ul>
-            <button type="button" class="btn btn-info btn-block" data-popup="plan_corporativo"><i data-lucide="info"></i> Ver detalles</button>
-            <a href="reserva.html" class="btn btn-ghost btn-block">Consultar plan</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CASOS DE ÉXITO -->
-    <section id="resultados" class="cases section">
-      <div class="cases-parallax cases-parallax--back" data-parallax="0.28" aria-hidden="true"></div>
-      <div class="cases-parallax cases-parallax--glow" data-parallax="0.12" aria-hidden="true"></div>
-      <div class="container">
-        <header class="cases-head reveal">
-          <div class="cases-head-copy">
-            <p class="eyebrow"><i data-lucide="award" class="eyebrow-icon"></i> Expedientes de impacto</p>
-            <h2>Casos de éxito verificables</h2>
-            <p>Resultados concretos en tribunales y acuerdos. Identidad de clientes protegida bajo secreto profesional.</p>
-          </div>
-          <div class="cases-metrics">
-            <div class="cases-metric"><strong>100%</strong><span>Restitución fraude</span></div>
-            <div class="cases-metric"><strong>90d</strong><span>Restitución inmueble</span></div>
-            <div class="cases-metric"><strong>OJV</strong><span>Acuerdo mediado</span></div>
-          </div>
-        </header>
-
-        <div class="cases-dossiers reveal">
-          <article class="case-dossier case-dossier--lead">
-            <div class="case-dossier-visual" data-parallax="0.08">
-              <div class="img-wrap">
-                <span class="img-skeleton" aria-hidden="true"></span>
-                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;q=85&amp;w=1200&amp;h=800" alt="" width="1200" height="800" loading="lazy" decoding="async">
-              </div>
-              <div class="case-dossier-badge"><i data-lucide="shield-alert"></i> Ley 20.009</div>
-              <div class="case-dossier-stat"><span class="case-dossier-stat-val">100%</span><span class="case-dossier-stat-lbl">Restitución</span></div>
-            </div>
-            <div class="case-dossier-body">
-              <span class="case-dossier-id">Expediente 01</span>
-              <h3>Fraude bancario — restitución total</h3>
-              <p class="case-dossier-lead">Transferencias no autorizadas vía phishing. Exigencia formal al banco con documentación completa bajo Ley 20.009.</p>
-              <ol class="case-dossier-timeline">
-                <li><i data-lucide="alert-circle"></i> Denuncia y bloqueo inmediato</li>
-                <li><i data-lucide="file-text"></i> Exigencia formal al banco</li>
-                <li><i data-lucide="check-circle"></i> Restitución sin juicio</li>
-              </ol>
-              <button type="button" class="btn btn-info" data-popup="caso_fraude"><i data-lucide="folder-open"></i> Ver expediente completo</button>
-            </div>
-          </article>
-
-          <article class="case-dossier">
-            <div class="case-dossier-visual" data-parallax="0.06">
-              <div class="img-wrap">
-                <span class="img-skeleton" aria-hidden="true"></span>
-                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;q=85&amp;w=900&amp;h=700" alt="" width="900" height="700" loading="lazy" decoding="async">
-              </div>
-              <div class="case-dossier-badge"><i data-lucide="home"></i> Patrimonial</div>
-              <div class="case-dossier-stat"><span class="case-dossier-stat-val">90d</span><span class="case-dossier-stat-lbl">Recuperación</span></div>
-            </div>
-            <div class="case-dossier-body">
-              <span class="case-dossier-id">Expediente 02</span>
-              <h3>Propiedad recuperada — desalojo express</h3>
-              <p class="case-dossier-lead">Morosidad prolongada y negativa al desalojo voluntario. Estrategia de cobro y restitución en tribunales civiles.</p>
-              <ol class="case-dossier-timeline">
-                <li><i data-lucide="file-search"></i> Revisión de contrato y título</li>
-                <li><i data-lucide="gavel"></i> Restitución judicial</li>
-                <li><i data-lucide="key"></i> Inmueble entregado al cliente</li>
-              </ol>
-              <button type="button" class="btn btn-info" data-popup="caso_propiedad"><i data-lucide="folder-open"></i> Ver expediente completo</button>
-            </div>
-          </article>
-
-          <article class="case-dossier">
-            <div class="case-dossier-visual" data-parallax="0.06">
-              <div class="img-wrap">
-                <span class="img-skeleton" aria-hidden="true"></span>
-                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;q=85&amp;w=900&amp;h=700" alt="" width="900" height="700" loading="lazy" decoding="async">
-              </div>
-              <div class="case-dossier-badge"><i data-lucide="heart-handshake"></i> Familia</div>
-              <div class="case-dossier-stat"><span class="case-dossier-stat-val">OJV</span><span class="case-dossier-stat-lbl">Mediado</span></div>
-            </div>
-            <div class="case-dossier-body">
-              <span class="case-dossier-id">Expediente 03</span>
-              <h3>Mediación familiar — acuerdo digno</h3>
-              <p class="case-dossier-lead">Conflicto por pensión y visitas tras separación de alto conflicto. Mediación vía OJV con preparación previa de posiciones.</p>
-              <ol class="case-dossier-timeline">
-                <li><i data-lucide="users"></i> Diagnóstico confidencial</li>
-                <li><i data-lucide="handshake"></i> Mediación OJV</li>
-                <li><i data-lucide="heart"></i> Acuerdo respetado</li>
-              </ol>
-              <button type="button" class="btn btn-info" data-popup="caso_familia"><i data-lucide="folder-open"></i> Ver expediente completo</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTO + FOOTER UNIFICADO -->
-    <div class="contact-footer-hub section-surface-cream" id="contacto">
-      <section class="contact-hub section">
-        <div class="contact-hub-ambient" aria-hidden="true"></div>
-        <div class="container">
-          <header class="contact-hub-head reveal">
-            <p class="eyebrow"><i data-lucide="mail" class="eyebrow-icon"></i> Contacto</p>
-            <h2>Conversemos sobre su caso</h2>
-            <p class="contact-hub-lead">Formulario inteligente, respuesta del estudio y ubicación en un solo lugar. Todo bajo secreto profesional.</p>
-          </header>
-
-          <div class="contact-hub-shell reveal">
-            <div class="contact-hub-form-panel">
-              <form class="contact-dynamic-form" id="contact-form" novalidate>
-                <div class="contact-form-progress" aria-hidden="true">
-                  <div class="contact-form-progress-meta">
-                    <span id="contact-progress-label">Comience su consulta</span>
-                    <span id="contact-progress-pct">0%</span>
-                  </div>
-                  <div class="contact-form-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="contact-progress-bar">
-                    <div class="contact-form-progress-fill" id="contact-progress-fill"></div>
-                  </div>
-                </div>
-
-                <div class="form-grid contact-form-grid">
-                  <label class="form-field form-field--float">
-                    <input type="text" name="name" id="contact-name" required autocomplete="name" placeholder=" ">
-                    <span class="form-field-label">Nombre completo *</span>
-                    <span class="form-field-status" aria-hidden="true"></span>
-                  </label>
-                  <label class="form-field form-field--float">
-                    <input type="email" name="email" id="contact-email" required autocomplete="email" placeholder=" ">
-                    <span class="form-field-label">Correo electrónico *</span>
-                    <span class="form-field-status" aria-hidden="true"></span>
-                  </label>
-                  <label class="form-field form-field--float">
-                    <input type="tel" name="phone" id="contact-phone" autocomplete="tel" placeholder=" ">
-                    <span class="form-field-label">Teléfono / WhatsApp</span>
-                    <span class="form-field-status" aria-hidden="true"></span>
-                  </label>
-                  <div class="form-field form-field--full contact-area-field">
-                    <span class="contact-area-label">Área de consulta</span>
-                    <div class="contact-area-chips" role="group" aria-label="Área de consulta">
-                      <button type="button" class="contact-area-chip is-active" data-area="Patrimonial">Patrimonial</button>
-                      <button type="button" class="contact-area-chip" data-area="Familia">Familia</button>
-                      <button type="button" class="contact-area-chip" data-area="Fraude Ley 20.009">Fraude</button>
-                      <button type="button" class="contact-area-chip" data-area="Consumidor">Consumidor</button>
-                      <button type="button" class="contact-area-chip" data-area="Notarial">Notarial</button>
-                      <button type="button" class="contact-area-chip" data-area="Corporativo">Corporativo</button>
-                    </div>
-                    <input type="hidden" name="area" id="contact-area" value="Patrimonial">
-                  </div>
-                  <label class="form-field form-field--float form-field--full">
-                    <textarea name="message" id="contact-message" rows="4" required maxlength="500" placeholder=" "></textarea>
-                    <span class="form-field-label">Mensaje *</span>
-                    <span class="form-field-counter" id="contact-char-count">0 / 500</span>
-                    <span class="form-field-status" aria-hidden="true"></span>
-                  </label>
-                </div>
-
-                <label class="contact-pro-consent">
-                  <input type="checkbox" name="consent" id="contact-consent" required>
-                  <span>Acepto que mis datos se utilicen únicamente para responder mi consulta, conforme al secreto profesional.</span>
-                </label>
-
-                <button type="submit" class="btn btn-primary btn-lg btn-block btn-shimmer contact-submit" id="contact-submit" disabled>
-                  <i data-lucide="send" class="contact-submit-icon"></i>
-                  <span class="contact-submit-text">Complete los campos obligatorios</span>
-                </button>
-              </form>
-
-              <div class="contact-pro-success" id="contact-success" hidden>
-                <div class="contact-success-icon"><i data-lucide="circle-check"></i></div>
-                <h3>Consulta enviada</h3>
-                <p>Hemos recibido su mensaje. El estudio responderá a la brevedad al correo indicado.</p>
-                <a href="reserva.html" class="btn btn-ghost"><i data-lucide="calendar-check"></i> Reservar consulta guiada</a>
-              </div>
-            </div>
-
-            <aside class="contact-hub-side">
-              <ul class="contact-pro-channels contact-pro-channels--compact">
-                <li>
-                  <span class="channel-icon"><i data-lucide="mail"></i></span>
-                  <div>
-                    <strong>Correo</strong>
-                    <a href="mailto:contacto@barriosabogado.cl" id="contact-email-display">contacto@barriosabogado.cl</a>
-                  </div>
-                </li>
-                <li>
-                  <span class="channel-icon"><i data-lucide="smartphone"></i></span>
-                  <div>
-                    <strong>WhatsApp</strong>
-                    <a href="https://wa.me/56958104264">+56 9 5810 4264</a>
-                  </div>
-                </li>
-                <li>
-                  <span class="channel-icon"><i data-lucide="clock"></i></span>
-                  <div>
-                    <strong>Horario</strong>
-                    <span>Lun – Vie · 09:00 – 19:00</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="channel-icon"><i data-lucide="map-pin"></i></span>
-                  <div>
-                    <strong>Oficina</strong>
-                    <a href="#footer-map" data-counsel="officeLine">Av. Manuel Peñafiel 1480, Of. 316 A, 3er piso</a>
-                  </div>
-                </li>
-              </ul>
-              <a href="reserva.html" class="contact-pro-alt">
-                <i data-lucide="sparkles"></i> Guía jurídica →
-              </a>
-              <a href="#footer-map" class="contact-map-jump">
-                <i data-lucide="map-pin"></i> Ver ubicación en el mapa
-              </a>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <div class="footer-map-band" id="footer-map">
-        <div class="footer-map-frame">
-          <div
-            id="footer-map-canvas"
-            class="footer-map-canvas"
-            role="img"
-            aria-label="Mapa: Manuel Peñafiel 1480, Of. 316 A, 3er piso, Ovalle">
-          </div>
-          <div class="footer-map-overlay">
-            <div class="footer-map-card">
-              <p class="footer-map-eyebrow"><i data-lucide="building-2"></i> Estudio Barrios Abogado</p>
-              <h3>Ovalle, Coquimbo</h3>
-              <p class="footer-map-address">Manuel Peñafiel #1480, oficina 316 A, 3er piso · Edificio Arenas · Ovalle, Chile. Atención presencial y remota.</p>
-              <div class="footer-map-actions">
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=Manuel%20Pe%C3%B1afiel%201480%2C%20Of.%20316%20A%2C%203er%20piso%2C%20Ovalle%2C%20Chile" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
-                  <i data-lucide="navigation"></i> Cómo llegar
-                </a>
-                <a href="#contact-form" class="btn btn-ghost btn-sm contact-map-to-form">
-                  <i data-lucide="send"></i> Enviar consulta
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </main>
 
-  <footer class="site-footer site-footer--hub">
-    <div class="footer-cta-band">
-      <div class="container footer-cta-inner">
-        <div>
-          <p class="eyebrow">Siguiente paso</p>
-          <h2 class="footer-cta-title">Su tranquilidad empieza hoy</h2>
-        </div>
-        <a href="reserva.html" class="btn btn-primary btn-lg btn-shimmer"><i data-lucide="calendar-check"></i> Reservar consulta</a>
-      </div>
-    </div>
-    <div class="container footer-main">
-      <div class="footer-grid">
-        <div class="footer-brand-block">
-          <a href="#top" class="brand-logo footer-brand">
-            <div class="brand-logo-emblem brand-logo-emblem--footer">
-              <img src="logo-barrios.png" alt="" class="brand-logo-icon" width="52" height="52">
-            </div>
-            <div class="brand-logo-copy">
-              <span class="brand-logo-name">Barrios</span>
-              <span class="brand-logo-role">Abogado</span>
-            </div>
-          </a>
-          <p class="footer-tagline">Asesoría estratégica para patrimonio, familia y negocios en Chile. Transparencia absoluta y contacto directo.</p>
-          <div class="footer-social">
-            <a href="https://wa.me/56958104264" class="footer-social-link" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
-          </div>
-        </div>
-        <nav class="footer-col" aria-label="Navegación">
-          <h4>Estudio</h4>
-          <a href="#guia">Guía interactiva</a>
-          <a href="filosofia.html">Filosofía</a>
-          <a href="#servicios">Servicios</a>
-          <a href="#metodo">Método</a>
-          <a href="#resultados">Resultados</a>
-        </nav>
-        <nav class="footer-col" aria-label="Áreas legales">
-          <h4>Áreas</h4>
-          <a href="#servicios/patrimonio" data-route-filter="patrimonio">Patrimonial</a>
-          <a href="#servicios/familia" data-route-filter="familia">Familia</a>
-          <a href="fraude-ley-20009.html">Fraude Ley 20.009</a>
-          <a href="#servicios/empresa" data-route-filter="empresa">Corporativo</a>
-          <a href="planes.html">Honorarios</a>
-        </nav>
-        <div class="footer-col footer-contact-col">
-          <h4>Contacto</h4>
-          <a href="#contacto" class="footer-contact-item">
-            <i data-lucide="mail"></i>
-            <span>contacto@barriosabogado.cl</span>
-          </a>
-          <a href="#contacto" class="footer-link-gold">Formulario de contacto →</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; <span id="year"></span> Barrios Abogado. Todos los derechos reservados.</p>
-        <p class="footer-legal">La información en este sitio no constituye asesoría legal. <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a></p>
-      </div>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a href="#top" class="brand" aria-label="Barrios Abogado, inicio">
+        <img src="assets/logo-128.png" alt="" width="40" height="40">
+        <span class="brand-name">Barrios <span>Abogado</span></span>
+      </a>
+      <p>Felipe Andrés Barrios Callejas. Abogado en Ovalle, provincia del Limarí.</p>
+      <nav aria-label="Legal">
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="filosofia.html">Filosofía</a>
+        <a href="fraude-ley-20009.html">Fraude, Ley 20.009</a>
+      </nav>
+      <p class="footer-legal">La información de este sitio es general y no constituye asesoría legal. © <span id="year"></span> Barrios Abogado.</p>
     </div>
   </footer>
 
-  <aside class="sticky-cta" id="sticky-cta" aria-label="Acción rápida">
-    <div class="sticky-cta-inner">
-      <div class="sticky-cta-text">
-        <strong>¿Listo para actuar?</strong>
-        <span>Consulta en 48h · Sin compromiso</span>
-      </div>
-      <div class="sticky-cta-actions">
-        <a href="reserva.html" class="btn btn-primary btn-sm btn-shimmer"><i data-lucide="calendar-check"></i> Reservar</a>
-        <button type="button" class="btn btn-wa btn-sm wa-guide-trigger" data-wa-guide-trigger><i data-lucide="message-circle"></i> WhatsApp</button>
-      </div>
-    </div>
+  <aside class="sticky-cta" id="sticky-cta" aria-label="Reservar consulta">
+    <a class="btn btn-primary" href="reserva.html">Reservar consulta</a>
   </aside>
 
-  <div id="info-modal" class="info-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title" aria-modal="true">
-    <div class="modal-backdrop"></div>
-    <div class="modal-panel" id="modal-panel">
-      <button type="button" class="modal-close" aria-label="Cerrar"><i data-lucide="x"></i></button>
-      <div class="modal-hero" id="modal-hero" hidden></div>
-      <header class="modal-header">
-        <span class="modal-icon-wrap" id="modal-icon"></span>
-        <div>
-          <h2 id="modal-title"></h2>
-          <p id="modal-tagline" class="modal-tagline"></p>
-        </div>
-      </header>
-      <div id="modal-body" class="modal-body"></div>
-      <footer id="modal-footer" class="modal-footer"></footer>
-    </div>
-  </div>
+  <noscript>
+    <p class="noscript">Para escribirle: contacto@barriosabogado.cl o WhatsApp +56 9 5810 4264.</p>
+  </noscript>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="shared-guide.js?v=2"></script>
-  <script src="shared-chat-knowledge.js?v=3"></script>
-  <script src="effects.js?v=3"></script>
-  <script src="popups.js?v=4"></script>
-  <script src="contact.js?v=6"></script>
-  <script src="routes.js?v=3"></script>
-  <script src="legal-chat.js?v=5"></script>
-  <script src="wa-guide.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <script src="contact.js?v=7" defer></script>
+  <script src="shared-chat-knowledge.js?v=3" defer></script>
+  <script src="legal-chat.js?v=6" defer></script>
+  <script src="home.js?v=1" defer></script>
 </body>
 </html>

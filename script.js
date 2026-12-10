@@ -146,7 +146,7 @@ const METHOD_PHASES = [
       { icon: 'shield-plus', title: 'Prevención', text: 'Recomendaciones para evitar que el problema se repita.' },
       { icon: 'heart-handshake', title: 'Relación continua', text: 'Muchos clientes nos eligen como aliado legal permanente.' },
     ],
-    cta: { label: 'Ver casos de éxito', href: '#resultados', icon: 'trophy' },
+    cta: { label: 'Reservar consulta', href: 'reserva.html', icon: 'calendar-check' },
   },
 ];
 

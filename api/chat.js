@@ -28,19 +28,43 @@ LÍMITES ÉTICOS:
 - Fraude o plazos: marque urgencia y priorice bloqueo, denuncia y reclamación escrita.
 - Penal: indique que el estudio no patrocina penal; derive a penalista.`;
 
+export function resolveChatAuth(env = process.env) {
+  if (env.VERCEL_OIDC_TOKEN) {
+    return {
+      url: 'https://ai-gateway.vercel.sh/v1/chat/completions',
+      token: env.VERCEL_OIDC_TOKEN,
+      model: 'openai/gpt-4o-mini',
+      via: 'oidc',
+    };
+  }
+  if (env.OPENAI_API_KEY) {
+    return {
+      url: 'https://api.openai.com/v1/chat/completions',
+      token: env.OPENAI_API_KEY,
+      model: env.OPENAI_MODEL || 'gpt-4o-mini',
+      via: 'openai',
+    };
+  }
+  return null;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
+  const auth = resolveChatAuth();
+  if (!auth) {
     return res.status(503).json({ fallback: true });
+  }
+
+  if (req.body?.probe === true) {
+    return res.status(200).json({ ok: true });
   }
 
   try {
     const { message, messages = [], lastService, userNeed, situationNote, channel } = req.body || {};
-    if (!message || typeof message !== 'string') {
+    if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Missing message' });
     }
 
@@ -60,14 +84,14 @@ export default async function handler(req, res) {
       { role: 'user', content: message.slice(0, 800) },
     ];
 
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    const response = await fetch(auth.url, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        Authorization: `Bearer ${auth.token}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+        model: auth.model,
         messages: chatMessages,
         max_tokens: 480,
         temperature: 0.28,

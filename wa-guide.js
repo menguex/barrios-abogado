@@ -170,11 +170,10 @@ Quisiera continuar la conversación con usted.`;
           channel: 'whatsapp',
         }),
       });
-      if (res.status === 503) {
+      if (!res.ok) {
         state.useApi = false;
         return null;
       }
-      if (!res.ok) return null;
       const data = await res.json();
       return data.reply || null;
     } catch {
@@ -221,6 +220,9 @@ Quisiera continuar la conversación con usted.`;
       html += `<p class="wa-guide-muted">${CHAT_CONFIG.disclaimer}</p>`;
     } else {
       html = localAdvisory(svc, facts);
+      if (!state.useApi) {
+        html = `<p><a href="${waLink('Hola, me gustaría solicitar más información')}" target="_blank" rel="noopener">Escríbele directo por WhatsApp</a>.</p>${html}`;
+      }
     }
 
     await botSay(

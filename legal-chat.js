@@ -13,7 +13,37 @@ function initLegalChat() {
     userNeed: null,
     useApi: true,
     situationNote: '',
+    offline: false,
   };
+
+  function paintIcons() {
+    if (window.lucide?.createIcons) window.lucide.createIcons();
+  }
+
+  function waDirect() {
+    return waLink('Hola, me gustaría solicitar más información');
+  }
+
+  function markOffline() {
+    state.useApi = false;
+    state.offline = true;
+    if (els.status) els.status.textContent = 'Escríbele directo por WhatsApp';
+    const note = root.querySelector('[data-chat-offline]');
+    if (note) note.hidden = false;
+  }
+
+  const apiProbe = (async () => {
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ probe: true }),
+      });
+      if (!res.ok) markOffline();
+    } catch {
+      markOffline();
+    }
+  })();
 
   const els = {
     launcher: root.querySelector('[data-chat-launcher]'),
@@ -44,7 +74,9 @@ function initLegalChat() {
     state.busy = on;
     els.input.disabled = on;
     els.form.querySelector('button[type="submit"]').disabled = on;
-    els.status.textContent = on ? 'Redactando opinión…' : 'Abogado disponible';
+    els.status.textContent = on
+      ? 'Redactando orientación…'
+      : (state.offline ? 'Escríbele directo por WhatsApp' : 'Orientación preliminar');
   }
 
   function pushMessage(role, html, meta = {}) {
@@ -100,7 +132,7 @@ function initLegalChat() {
     pushMessage('ai', html);
     renderChips(chips);
     setBusy(false);
-    lucide.createIcons();
+    paintIcons();
   }
 
   function renderChips(items) {
@@ -118,7 +150,7 @@ function initLegalChat() {
       btn.addEventListener('click', () => handleAction(item.action || item.id, item.label));
       els.chips.appendChild(btn);
     });
-    lucide.createIcons();
+    paintIcons();
   }
 
   function serviceChips(limit = 6) {
@@ -181,9 +213,8 @@ function initLegalChat() {
         : `Hola. Consulté el asesor digital de ${CHAT_CONFIG.firm}.${note} Quisiera agendar orientación.`);
     return `
       <div class="legal-chat-cta">
-        <a href="reserva.html" class="btn btn-primary btn-sm"><i data-lucide="calendar-check"></i> Reservar consulta</a>
-        <a href="${waLink(waText)}" class="btn btn-wa btn-sm" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> WhatsApp</a>
-        <a href="#guia" class="btn btn-ghost btn-sm legal-chat-link-guia"><i data-lucide="sparkles"></i> Guía 3 pasos</a>
+        <a href="reserva.html" class="btn btn-primary btn-sm">Reservar consulta</a>
+        <a href="${waLink(waText)}" class="btn btn-wa btn-sm" target="_blank" rel="noopener">Escríbele directo por WhatsApp</a>
       </div>`;
   }
 
@@ -391,7 +422,7 @@ function initLegalChat() {
     return {
       html: `<p>Aún no logro individualizar la materia con la precisión que el caso requiere.</p>
         <p><strong>Sírvase exponer el conflicto en una sola frase</strong> — por ejemplo: «me notificaron desalojo», «cargo no reconocido en tarjeta», «demanda de alimentos».</p>
-        <p>Alternativamente, la <a href="#guia">guía estructurada</a> del sitio permite un primer dictamen ordenado.</p>
+        <p><a href="${waDirect()}" target="_blank" rel="noopener">Escríbele directo por WhatsApp</a>.</p>
         ${ctaBlock()}`,
       chips: [{ label: 'Orientarme paso a paso', action: 'triage_start' }, ...serviceChips(4)],
     };
@@ -414,15 +445,18 @@ function initLegalChat() {
           situationNote: state.situationNote,
         }),
       });
-      if (res.status === 503) {
-        state.useApi = false;
+      if (!res.ok) {
+        markOffline();
         return null;
       }
-      if (!res.ok) return null;
       const data = await res.json();
+      if (data?.fallback) {
+        markOffline();
+        return null;
+      }
       return data;
     } catch {
-      state.useApi = false;
+      markOffline();
       return null;
     }
   }
@@ -532,6 +566,8 @@ function initLegalChat() {
         closePanel();
         if (typeof scrollToSection === 'function') scrollToSection(href.slice(1));
         else window.location.hash = href;
+      } else if (href.startsWith('http')) {
+        window.open(href, '_blank', 'noopener');
       } else {
         window.location.href = href;
       }
@@ -542,8 +578,9 @@ function initLegalChat() {
       closePanel();
       const btn = document.querySelector(`.filter-btn[data-filter="${cat}"]`);
       if (btn) btn.click();
-      if (typeof scrollToSection === 'function') scrollToSection('servicios');
-      else window.location.href = '/#servicios';
+      const target = document.getElementById('materias') ? 'materias' : 'servicios';
+      if (typeof scrollToSection === 'function') scrollToSection(target);
+      else window.location.href = `/#${target}`;
       return;
     }
   }
@@ -555,15 +592,28 @@ function initLegalChat() {
     els.input.focus();
     if (state.history.length === 0) {
       setBusy(true);
-      delay(650).then(async () => {
-        removeTyping();
-        const local = buildLocalReply('Hola', { forceService: false });
-        pushMessage('ai', local.html);
-        renderChips(local.chips || CHAT_QUICK_START.map((q) => ({ label: q.label, action: q.action })));
-        setBusy(false);
-        lucide.createIcons();
-      });
       showTyping();
+      apiProbe.then(async () => {
+        await delay(280);
+        removeTyping();
+        if (state.offline) {
+          pushMessage(
+            'ai',
+            `<p><a href="${waDirect()}" target="_blank" rel="noopener">Escríbele directo por WhatsApp</a>.</p>
+             <p>Felipe Barrios Callejas atiende en el +56 9 5810 4264. También puede reservar una consulta. Lo que sigue en este recuadro es orientación preliminar, no un dictamen.</p>`
+          );
+          renderChips([
+            { label: 'Escríbele directo por WhatsApp', action: `link:${waDirect()}` },
+            { label: 'Reservar consulta', action: 'link:reserva.html' },
+          ]);
+        } else {
+          const local = buildLocalReply('Hola', { forceService: false });
+          pushMessage('ai', local.html);
+          renderChips(local.chips || CHAT_QUICK_START.map((q) => ({ label: q.label, action: q.action })));
+        }
+        setBusy(false);
+        paintIcons();
+      });
     }
   }
 
@@ -612,37 +662,30 @@ function mountLegalChatWidget() {
   wrap.className = 'legal-chat';
   wrap.setAttribute('aria-label', 'Asesor digital Barrios Abogado');
   wrap.innerHTML = `
-    <button type="button" class="float-dock-btn float-dock-btn--legal legal-chat-launcher" data-chat-launcher aria-expanded="false" aria-controls="legal-chat-panel">
-      <span class="float-dock-btn-glow" aria-hidden="true"></span>
-      <span class="float-dock-btn-icon" aria-hidden="true"><i data-lucide="sparkles"></i></span>
-      <span class="float-dock-btn-copy">
-        <span class="float-dock-btn-badge">IA</span>
-        <strong>Asesor jurídico</strong>
-        <span>Opinión preliminar · sitio</span>
-      </span>
-      <span class="float-dock-btn-pulse" aria-hidden="true"></span>
+    <button type="button" class="advisor-fab legal-chat-launcher" data-chat-launcher aria-expanded="false" aria-controls="legal-chat-panel" aria-label="Asesoría preliminar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V7.8A2.8 2.8 0 0 1 8.8 5h6.4A2.8 2.8 0 0 1 18 7.8v5.2a2.8 2.8 0 0 1-2.8 2.8H9.2L6 18.4v-1.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
     </button>
     <div class="legal-chat-panel" id="legal-chat-panel" data-chat-panel role="dialog" aria-modal="true" aria-labelledby="legal-chat-title" hidden>
       <header class="legal-chat-header">
-        <div class="legal-chat-header-brand">
-          <div class="legal-chat-header-avatar"><img src="logo-barrios.png" alt="" width="36" height="36"></div>
-          <div>
-            <h2 id="legal-chat-title">Asesoría preliminar</h2>
-            <p data-chat-status>Abogado disponible</p>
-          </div>
+        <div>
+          <h2 id="legal-chat-title">Asesoría preliminar</h2>
+          <p data-chat-status>Orientación, no un dictamen</p>
         </div>
-        <button type="button" class="legal-chat-close" data-chat-close aria-label="Cerrar chat"><i data-lucide="x"></i></button>
+        <button type="button" class="legal-chat-close" data-chat-close aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
       </header>
       <div class="legal-chat-disclaimer">
-        <i data-lucide="shield-check"></i>
-        <span>Opinión preliminar · consulta reservada con el abogado titular</span>
+        <span>Opinión preliminar. La consulta reservada con el abogado titular es la vía para un dictamen.</span>
       </div>
       <div class="legal-chat-messages" data-chat-messages role="log" aria-live="polite" aria-relevant="additions"></div>
       <div class="legal-chat-chips" data-chat-chips></div>
       <form class="legal-chat-form" data-chat-form>
         <label class="sr-only" for="legal-chat-input">Escriba su consulta</label>
         <input type="text" id="legal-chat-input" data-chat-input placeholder="Exponga su caso en una frase…" maxlength="500" autocomplete="off">
-        <button type="submit" class="legal-chat-send" aria-label="Enviar"><i data-lucide="send"></i></button>
+        <button type="submit" class="legal-chat-send" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </form>
     </div>`;
 
