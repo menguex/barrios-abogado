@@ -92,9 +92,11 @@ p, li { text-wrap: pretty; }
 }
 .brand img {
   width: 44px;
-  height: 44px;
+  height: auto;
+  flex-shrink: 0;
   border-radius: 50%;
 }
+.site-footer .brand img { width: 40px; }
 .brand-name {
   font-family: var(--serif);
   font-size: 1.2rem;

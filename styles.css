@@ -227,23 +227,21 @@ a { color: inherit; text-decoration: none; }
 .brand-logo-emblem {
   position: relative;
   flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
   display: grid;
   place-items: center;
   isolation: isolate;
 }
 .brand-logo-icon {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   border-radius: 50%;
   display: block;
-  background: var(--brand-navy);
+  background: transparent;
 }
 .brand-logo-emblem--hero {
   width: 108px;
-  height: 108px;
+  height: auto;
   box-shadow:
     0 0 0 1px rgba(255,255,255,.14),
     0 24px 56px rgba(0,0,0,.55),
@@ -251,7 +249,7 @@ a { color: inherit; text-decoration: none; }
 }
 .brand-logo-emblem--nav {
   width: 44px;
-  height: 44px;
+  height: auto;
   transition: transform .4s var(--ease), box-shadow .4s var(--ease);
   box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 6px 20px rgba(0,0,0,.35);
 }
@@ -261,12 +259,12 @@ a { color: inherit; text-decoration: none; }
 }
 .brand-logo-emblem--footer {
   width: 52px;
-  height: 52px;
+  height: auto;
   box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 12px 32px rgba(0,0,0,.4);
 }
 .brand-logo-emblem--xs {
   width: 36px;
-  height: 36px;
+  height: auto;
   box-shadow: 0 0 0 1px rgba(255,255,255,.1);
 }
 .brand-logo-ring {
@@ -312,7 +310,7 @@ a { color: inherit; text-decoration: none; }
 .brand-logo--hero { flex-direction: column; gap: 1.5rem; align-items: center; }
 .brand-logo-emblem--hero-xl {
   width: clamp(140px, 22vw, 180px);
-  height: clamp(140px, 22vw, 180px);
+  height: auto;
   box-shadow:
     0 0 0 1px rgba(255,255,255,.16),
     0 28px 64px rgba(0,0,0,.55),
@@ -2042,7 +2040,7 @@ button.trust-item:hover .trust-more svg {
 }
 .philosophy-commit-logo {
   width: 88px;
-  height: 88px;
+  height: auto;
   margin: 0 auto 1rem;
   border-radius: 50%;
   box-shadow: 0 0 32px var(--brand-sky-glow);
